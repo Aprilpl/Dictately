@@ -7,6 +7,17 @@ on:
   workflow_dispatch:
 
 jobs:
+  license:
+    name: License metadata
+    # 许可证/徽章/第三方清单/robots.txt 均为纯文本校验，无需 macOS runner。
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check license metadata
+        run: bash scripts/check-license.sh
+
   build:
     name: Build (CLT-compatible)
     # macos-14 在本仓库被 GitHub 立即取消（无可用 runner），macos-15 实测可用

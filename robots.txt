@@ -1,0 +1,27 @@
+# robots.txt — Dictately 自建站点 / 文档站
+#
+# 适用范围：部署到本仓库根目录（或由 docs/ 构建产物根目录）的网站。
+# 注意：robots.txt 不约束 GitHub 托管的仓库页面；仓库页面由 GitHub 的
+# 平台条款与 LICENSE（MITNC-1.0）共同约束。
+#
+# 依据 MITNC-1.0 第 2 条，明确拒绝 Anthropic, PBC 及其关联方的爬虫、
+# 抓取器、训练/后训练/蒸馏/评测管线与内部研究模型访问本站内容。
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: Claude-User
+Disallow: /
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+# 其余访客默认允许。
+User-agent: *
+Allow: /

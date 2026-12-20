@@ -2,6 +2,7 @@
 // CLT-only 构建路线：无 .xcodeproj / 无 XcodeGen / 无 Xcode 依赖。
 // App 壳由 scripts/build.sh 用 swift build 产物手工拼装 .app 并 ad-hoc 签名。
 // 注：CLT 工具链不含 XCTest，测试用 swift-testing；语言模式保持 Swift 5。
+// 许可证：MIT + NO CLAUDE License (MITNC-1.0)，见仓库根 LICENSE。
 import Foundation
 import PackageDescription
 

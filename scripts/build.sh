@@ -36,6 +36,13 @@ scripts/redact-build-paths.sh "${PWD}" "${APP}/Contents/MacOS/Dictately"
 for res in AppIcon.icns Localizable.strings; do
   [ -e "Dictately/Resources/${res}" ] && cp "Dictately/Resources/${res}" "${APP}/Contents/Resources/"
 done
+# 许可证与第三方声明随二进制分发（MITNC-1.0 §1 的通知义务 + MIT 依赖的
+# copyright notice 要求）；置于主 bundle Resources 根，便于用户与审计工具查找。
+for doc in LICENSE THIRD-PARTY-NOTICES.md; do
+  if [ -f "${doc}" ]; then
+    cp "${doc}" "${APP}/Contents/Resources/"
+  fi
+done
 # 隐私清单（TASK-183）：Apple 要求放主 bundle 的 Contents/Resources 根（SPM bundle
 # 内那份不算），存在即拷；缺失不硬失败（非 App Store 分发不作强制，但应保持存在）。
 if [ -f Dictately/Resources/PrivacyInfo.xcprivacy ]; then

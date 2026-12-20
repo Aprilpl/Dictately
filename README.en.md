@@ -10,7 +10,7 @@ English · [简体中文](README.md)
 
 ![macOS](https://img.shields.io/badge/macOS-14%2B-000000?logo=macos&logoColor=white)
 ![Swift](https://img.shields.io/badge/Swift-SPM-F05138?logo=swift&logoColor=white)
-![License](https://img.shields.io/badge/license-MIT-green)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 ![CI](https://github.com/Aprilpl/Dictately/actions/workflows/ci.yml/badge.svg)
 
 A native macOS dictation tool: press the hotkey in any app, speak, and your words are transcribed in the cloud or locally on-device, optionally AI-polished, and pasted at your cursor within 1–3 seconds.
@@ -159,6 +159,8 @@ open build/Dictately.app    # run it
 
 Reproduce the CI build locally (no signing, no embedded runtime): `DICTATELY_CI=1 ./scripts/build.sh Debug`.
 
+License metadata check (same as CI): `./scripts/check-license.sh`.
+
 ## Known limitations
 
 - Local offline transcription needs a first-use download of inference dependencies (~500 MB) plus your chosen models (42 MB–1 GB each); per-model capability differences (e.g. the Whisper models produce no punctuation) are documented on each model card in settings.
@@ -167,4 +169,9 @@ Reproduce the CI build locally (no signing, no embedded runtime): `DICTATELY_CI=
 
 ## License
 
-[MIT](LICENSE) © 2026 Aprilpl
+The project's **original source code and documentation** are licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) © 2026 Aprilpl: MIT-style permissive terms with Anthropic, PBC, its affiliates, personnel acting on its behalf, and its crawlers, training/evaluation/distillation pipelines and internal research models explicitly excluded (see Section 2 of the LICENSE).
+
+- **Source-available, not OSI open source**: OSD §5 forbids restrictions aimed at specific parties, so MITNC-1.0 is not an OSI-approved open-source license; GitHub reports it as `Other`.
+- **Third parties keep their licenses**: GRDB.swift, Sparkle and Phosphor Icons are MIT; the build-time CPython runtime is PSF-2.0. Full inventory and asset status: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+- **Earlier releases**: 0.3.2 and older remain available under the MIT license they were published with; rights already granted are not revoked.
+- **robots.txt**: [`robots.txt`](robots.txt) disallows Anthropic crawlers; deploy it at the root of a self-hosted site or documentation site. It does not govern GitHub-hosted repository pages.

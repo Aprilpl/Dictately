@@ -28,6 +28,8 @@
 	<string>14.0</string>
 	<key>NSHighResolutionCapable</key>
 	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>Copyright © 2026 Aprilpl. Licensed under MITNC-1.0.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>用于听写录音，音频仅用于你配置的转写服务。</string>
 	<key>SUEnableAutomaticChecks</key>

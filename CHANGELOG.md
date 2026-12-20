@@ -4,6 +4,17 @@
 
 ## [Unreleased]
 
+### 许可证与合规
+
+- **许可证变更**：项目原创代码与文档由 MIT 变更为 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)——保留 MIT 式宽松条款，同时明确排除 Anthropic, PBC 及其关联方、代表其行事的个人与爬虫（含训练/评测/蒸馏管线）。第三方依赖与素材保留各自原始许可证，清单见 [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md)。
+- **CI 许可证门禁**：新增 `scripts/check-license.sh`，GitHub Actions 增加 `License metadata` 任务，校验 LICENSE 正文、README 徽章、第三方清单（含 `Package.resolved` 依赖覆盖）与 robots.txt 的一致性。
+- **robots.txt**：仓库根新增 Anthropic 相关爬虫的 `Disallow: /` 规则；文档站部署时同一文件置于站点根（本地 `docs/robots.txt`）。
+- 已发布的 0.3.2 及更早版本仍按发布当时的 MIT 许可证提供；已授予的权利不因本次变更而撤销。
+
+### 安全与隐私
+
+- **发布门禁去硬编码**：`scripts/verify-bundle.sh` 的真实邮箱标识不再写死在仓库里，改为从本机 `git user.email` 派生（可用 `DICTATELY_IDENTITY_LOCAL` 覆盖）；公开源码树不再包含真实邮箱 local part。
+
 ## [0.3.2] - 2026-11-14
 
 本版是一次质量加固版本：不新增功能入口，集中修复文件转写稳定性、隐私默认值与可访问性问题，并补齐发布硬化与 CI 构建门禁。

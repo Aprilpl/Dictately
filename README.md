@@ -10,7 +10,7 @@
 
 ![macOS](https://img.shields.io/badge/macOS-14%2B-000000?logo=macos&logoColor=white)
 ![Swift](https://img.shields.io/badge/Swift-SPM-F05138?logo=swift&logoColor=white)
-![License](https://img.shields.io/badge/license-MIT-green)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 ![CI](https://github.com/Aprilpl/Dictately/actions/workflows/ci.yml/badge.svg)
 
 macOS 原生语音听写工具：在任意 App 里按下快捷键说话，云端或本地离线转写、可选 AI 润色，文字 1–3 秒内自动粘贴到光标处。
@@ -159,6 +159,8 @@ open build/Dictately.app    # 运行
 
 本地复现 CI 构建（不签名、不嵌入运行时）：`DICTATELY_CI=1 ./scripts/build.sh Debug`。
 
+许可证元数据检查（CI 同款）：`./scripts/check-license.sh`。
+
 ## 已知边界
 
 - 本地离线转写首次使用需联网安装推理依赖（约 500MB）并下载所选模型（每款约 42MB–1GB）；各模型的能力差异（如 Whisper 系列无标点）在设置页模型卡有说明。
@@ -167,4 +169,9 @@ open build/Dictately.app    # 运行
 
 ## 许可证
 
-[MIT](LICENSE) © 2026 Aprilpl
+本项目**原创源代码与文档**采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) © 2026 Aprilpl：在 MIT 式宽松条款之上，明确排除 Anthropic, PBC 及其关联方、代表其行事的个人，以及其爬虫、训练/评测/蒸馏管线与内部研究模型（详见 LICENSE 第 2 条）。
+
+- **Source-available，不是 OSI 开源**：OSD 第 5 条禁止针对特定主体的限制，因此 MITNC-1.0 不属于 OSI 定义的开源许可证；GitHub 的许可证识别会显示为 `Other`。
+- **第三方保留原许可证**：GRDB.swift、Sparkle、Phosphor Icons 为 MIT，构建期嵌入的 CPython 运行时为 PSF-2.0；完整清单与素材权利状态见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
+- **历史版本**：0.3.2 及更早版本按发布当时的 MIT 许可证提供，已授予的权利不因本次变更而撤销。
+- **robots.txt**：[`robots.txt`](robots.txt) 已拒绝 Anthropic 相关爬虫，部署自建站点或文档站时置于站点根目录；该文件不约束 GitHub 托管的仓库页面。
